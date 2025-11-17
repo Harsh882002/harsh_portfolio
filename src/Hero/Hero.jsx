@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Sun, Moon, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { FaMedium } from "react-icons/fa"; // <-- Added Medium icon
 
 export default function PortfolioHero() {
   const [darkMode, setDarkMode] = useState(true);
@@ -19,22 +20,22 @@ export default function PortfolioHero() {
       setDisplayedText(fullText.slice(0, index + 1));
       index++;
       if (index === fullText.length) clearInterval(interval);
-    }, 15);
+    }, 3); // <-- Faster typing speed
     return () => clearInterval(interval);
   }, []);
 
   const grid = Array.from({ length: gridRows * gridCols }, (_, i) => {
-    const row = Math.floor(i / gridCols);
-    const col = i % gridCols;
-    return { id: i, row, col };
+    return { id: i, row: Math.floor(i / gridCols), col: i % gridCols };
   });
 
   return (
     <div className={darkMode ? "dark" : ""}>
-      <section id="home" className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-tr from-purple-500 via-blue-200 to-green-200 px-4 sm:px-6 md:px-12 py-10 sm:py-14 md:py-16 overflow-hidden font-sans">
-
+      <section
+        id="home"
+        className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-tr from-purple-500 via-blue-200 to-green-200 px-4 sm:px-6 md:px-12 py-10 sm:py-14 md:py-16 overflow-hidden font-sans"
+      >
         {/* Grid Background */}
-        <div className="absolute inset-0 grid grid-rows-20 grid-cols-20 gap-0">
+        <div className="absolute inset-0 grid grid-rows-20 grid-cols-20 gap-0 pointer-events-none">
           {grid.map((cell) => (
             <motion.div
               key={cell.id}
@@ -52,7 +53,7 @@ export default function PortfolioHero() {
         </div>
 
         {/* Main Content */}
-        <div className="flex flex-col-reverse md:flex-row items-center justify-center max-w-5xl w-full gap-8">
+        <div className="relative z-10 flex flex-col-reverse md:flex-row items-center justify-center max-w-5xl w-full gap-8">
 
           {/* Text Section */}
           <motion.div
@@ -81,31 +82,43 @@ export default function PortfolioHero() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <a
-                href="mailto:harshpatle491@gmail.com?subject=Hiring Inquiry&body=Hi Harsh, I would like to discuss a job opportunity with you." target="_blank"
+                href="mailto:harshpatle491@gmail.com?subject=Hiring Inquiry&body=Hi Harsh, I would like to discuss a job opportunity with you."
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-4 py-2 sm:px-5 sm:py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg shadow-md transition-transform hover:scale-105"
               >
                 Hire Me
               </a>
 
               <a
-                href="https://drive.google.com/file/d/1N_8IhKigQ_AgjAi2OP5SGVRwl_iOU_SU/view?usp=sharing" target="_blank"
+                href="https://drive.google.com/file/d/1N_8IhKigQ_AgjAi2OP5SGVRwl_iOU_SU/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-4 py-2 sm:px-5 sm:py-3 bg-pink-500 hover:bg-pink-600 text-white rounded-lg shadow-md transition-transform hover:scale-105"
               >
                 See Resume
               </a>
             </div>
 
+            {/* Social Icons */}
             <div className="flex space-x-5 mt-4 justify-center md:justify-start text-black">
-              <a href="https://github.com/Harsh882002" aria-label="GitHub" className="hover:text-gray-900 transition-transform hover:scale-110">
+              <a href="https://github.com/Harsh882002" target="_blank" rel="noopener noreferrer" className="hover:text-gray-900 hover:scale-110 transition-transform">
                 <Github size={24} />
               </a>
-              <a href="https://www.linkedin.com/in/harsh-patle-0ab840222/" aria-label="LinkedIn" className="hover:text-blue-600 transition-transform hover:scale-110">
+
+              <a href="https://www.linkedin.com/in/harsh-patle-0ab840222/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 hover:scale-110 transition-transform">
                 <Linkedin size={24} />
               </a>
-              <a href="#" aria-label="Twitter" className="hover:text-pink-500 transition-transform hover:scale-110">
+
+              <a href="https://medium.com/@harshpatle491" target="_blank" rel="noopener noreferrer" className="hover:text-green-700 hover:scale-110 transition-transform">
+                <FaMedium size={24} />
+              </a>
+
+              <a href="https://twitter.com/your_handle" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 hover:scale-110 transition-transform">
                 <Twitter size={24} />
               </a>
-              <a href="mailto:harshpatle491@gmail.com" aria-label="Mail" className="hover:text-yellow-500 transition-transform hover:scale-110">
+
+              <a href="mailto:harshpatle491@gmail.com" className="hover:text-yellow-500 hover:scale-110 transition-transform">
                 <Mail size={24} />
               </a>
             </div>

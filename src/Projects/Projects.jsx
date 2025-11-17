@@ -66,8 +66,13 @@ export default function ProjectsSection() {
         { icon: <FaFileAlt />, text: "Proof-of-Concept Reports" },
         { icon: <FaLightbulb />, text: "Security Recommendations" }
       ],
-      link: { icon: <FaFilePdf />, text: "View Report", url: "#" }
+      link: {
+        icon: <FaFilePdf />,
+        text: "View Report",
+        url: "https://drive.google.com/file/d/1PUtDIbujgIS9W24PQa6flI7Wi2lTo9NS/view?usp=drive_link"
+      }
     },
+
     {
       id: "Quiz App",
       icon: <Code size={32} />,
@@ -98,7 +103,7 @@ export default function ProjectsSection() {
         { icon: <FaKey />, text: "Auth Bypass Techniques" },
         { icon: <FaSearch />, text: "Burp Suite Scanning" }
       ],
-      link: { icon: <FaTrophy />, text: "TryHackMe Profile", url: "https://tryhackme.com/p/harshpatle" }
+      link: { icon: <FaTrophy />, text: "TryHackMe Profile", url: "https://tryhackme.com/p/techie88" }
     },
     {
       id: "review App",
@@ -130,7 +135,7 @@ export default function ProjectsSection() {
         { icon: <FaMicrochip />, text: "Network & App Vulnerability Scans" },
         { icon: <FaClipboardList />, text: "Detailed PoC Reports" }
       ],
-      link: { icon: <FaBlog />, text: "Blog Post", url: "#" }
+      link: { icon: <FaBlog />, text: "Blog Post", url: "https://medium.com/@harshpatle491" }
     },
     {
       id: "SVMS",
@@ -149,7 +154,24 @@ export default function ProjectsSection() {
         { icon: <FaGithub />, text: "GitHub", url: "http://github.com/Harsh882002/kitsreviews" },
         { icon: <FaLink />, text: "Ongoing Project" }
       ]
-    }
+    },
+    {
+      id: "medium-writups",
+      icon: <GraduationCap size={32} />,
+      iconColor: "text-green-500",
+      title: "Medium Cybersecurity Writeups",
+      description:
+        "Detailed cybersecurity articles, walkthroughs, and penetration testing writeups published on Medium.",
+      features: [
+        { icon: <FaList />, text: "Web App Security Concepts" },
+        { icon: <FaKey />, text: "Practical Pentesting Walkthroughs" },
+        { icon: <FaSearch />, text: "Real-World Vulnerability Analysis" }
+      ],
+      link: [
+        { icon: <FaBlog />, text: "View Medium Profile", url: "https://medium.com/@harshpatle491" }
+      ]
+    },
+
   ];
 
   return (
